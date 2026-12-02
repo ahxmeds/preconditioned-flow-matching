@@ -7,8 +7,6 @@
 Preconditioned Flow Matching learns a transport in a more isotropic target space.
 It first maps the target distribution through a reversible preconditioner, fits
 a flow in the transformed space, and applies the inverse map to generated samples.
-This code-only release contains training and inference for selected experiments.
-Use the training commands below to generate model checkpoints.
 
 <p align="center">
   <img src="project-page/assets/figures/fig1_concept.png" width="420" alt="Diagram of the probability paths before and after preconditioning">
