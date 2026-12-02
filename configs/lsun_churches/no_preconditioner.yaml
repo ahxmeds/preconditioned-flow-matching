@@ -1,0 +1,5 @@
+extends: flow_matching_preconditioner.yaml
+name: lsun_churches_no_preconditioner
+output_dir: outputs/lsun_churches/no_preconditioner
+preconditioner:
+  type: none

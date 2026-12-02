@@ -1,0 +1,60 @@
+experiment: mnist
+name: mnist_no_preconditioner
+device: auto
+seed: 0
+distributed_timeout_seconds: 14400
+data_dir: data/mnist
+output_dir: outputs/mnist/no_preconditioner
+data:
+  latent_source: mu
+vae:
+  latent_dim: 64
+  base_channels: 128
+  residual_blocks: 2
+  dropout: 0.1
+  epochs: 1000
+  batch_size: 256
+  workers: 4
+  optimizer: adamw
+  learning_rate: 0.001
+  minimum_learning_rate: 0.000001
+  weight_decay: 0.01
+  schedule: cosine
+  kl_weight: 0.05
+  perceptual_weight: 0.1
+  precision: float32
+  gradient_clip: 1.0
+  ema_decay: 0.0
+  sampler_epoch_offset: 1
+  log_every: 1
+  save_every: 50
+training:
+  epochs: 1000
+  batch_size: 4096
+  workers: 2
+  width: 256
+  time_frequencies: 16
+  time_alpha: 2.0
+  time_beta: 2.0
+  late_time_threshold: 0.8
+  late_time_weight: 1.0
+  optimizer: adam
+  learning_rate: 0.0002
+  minimum_learning_rate: 0.000001
+  weight_decay: 0.0
+  schedule: cosine
+  precision: float32
+  gradient_clip: 1.0
+  ema_decay: 0.9999
+  log_every: 1
+  save_every: 10
+  save_at: [140]
+preconditioner:
+  type: none
+sampling:
+  seed: 42
+  solver: rk4
+  steps: 600
+  num_samples: 50000
+  batch_size: 500
+  grid_columns: 10

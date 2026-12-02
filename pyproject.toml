@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preconditioned-flow-matching"
+version = "0.1.0"
+description = "Training and sampling code for Preconditioned Flow Matching"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Preconditioned Flow Matching authors" }]
+dependencies = [
+    "torch>=2.6,<2.9",
+    "numpy>=1.26,<3",
+    "PyYAML>=6.0.1,<7",
+    "matplotlib>=3.8,<4",
+]
+
+[project.optional-dependencies]
+mnist = ["torchvision>=0.21,<0.24"]
+images = [
+    "torchvision>=0.21,<0.24",
+    "torchcfm==1.0.7",
+    "diffusers>=0.30,<0.37",
+    "datasets>=3.2,<4",
+    "scipy>=1.11,<2",
+    "safetensors>=0.4.2,<1",
+    "Pillow>=10.2,<12",
+]
+
+[project.urls]
+Repository = "https://github.com/ahxmeds/preconditioned-flow-matching"
+Paper = "https://arxiv.org/abs/2603.02337"
+"Project page" = "https://ahxmeds.github.io/preconditioned-flow-matching/"
+
+[project.scripts]
+preconditioned-flow-matching = "preconditioned_flow_matching.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

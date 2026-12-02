@@ -1,0 +1,5 @@
+extends: flow_matching_preconditioner.yaml
+name: oxford_flowers_no_preconditioner
+output_dir: outputs/oxford_flowers/no_preconditioner
+preconditioner:
+  type: none

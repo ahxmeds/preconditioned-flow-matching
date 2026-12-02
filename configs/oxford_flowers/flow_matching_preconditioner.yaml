@@ -1,0 +1,11 @@
+extends: ../lsun_churches/flow_matching_preconditioner.yaml
+experiment: oxford_flowers
+name: oxford_flowers_flow_matching_preconditioner
+data_dir: data/oxford_flowers
+output_dir: outputs/oxford_flowers/flow_matching_preconditioner
+training:
+  epochs: 300
+preconditioner:
+  epochs: 100
+sampling:
+  num_samples: 4000

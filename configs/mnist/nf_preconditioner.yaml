@@ -1,0 +1,27 @@
+extends: no_preconditioner.yaml
+name: mnist_normalizing_flow_preconditioner
+output_dir: outputs/mnist/normalizing_flow_preconditioner
+training:
+  time_alpha: 1.0
+  time_beta: 0.7
+  late_time_weight: 2.0
+  save_at: [160]
+preconditioner:
+  type: normalizing_flow
+  width: 256
+  coupling_layers: 8
+  hidden_layers: 2
+  steps: 75000
+  batch_size: 4096
+  workers: 2
+  optimizer: adamw
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  schedule: constant
+  precision: float32
+  gradient_clip: 5.0
+  ema_decay: 0.0
+  log_every: 200
+  save_every: 200
+sampling:
+  solver: sine_cosine_rk4

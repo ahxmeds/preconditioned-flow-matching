@@ -1,0 +1,38 @@
+extends: no_preconditioner.yaml
+name: mnist_flow_matching_preconditioner
+output_dir: outputs/mnist/flow_matching_preconditioner
+training:
+  epochs: 3000
+  batch_size: 1024
+  workers: 0
+  learning_rate: 0.001
+  save_every: 20
+  save_at: [1620]
+preconditioner:
+  type: flow_matching
+  width: 169
+  time_frequencies: 16
+  time_alpha: 2.0
+  time_beta: 2.0
+  late_time_threshold: 0.8
+  late_time_weight: 1.0
+  epochs: 1000
+  batch_size: 1024
+  encoding_batch_size: 1024
+  workers: 2
+  optimizer: adam
+  learning_rate: 0.001
+  minimum_learning_rate: 0.000001
+  weight_decay: 0.0
+  schedule: cosine
+  precision: float32
+  gradient_clip: 1.0
+  ema_decay: 0.9999
+  log_every: 1
+  save_every: 20
+  encode_solver: euler
+  decode_solver: rk4
+  encode_steps: 300
+  decode_steps: 300
+sampling:
+  steps: 300

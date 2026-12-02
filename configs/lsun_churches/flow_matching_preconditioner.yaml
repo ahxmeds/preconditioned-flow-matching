@@ -1,0 +1,64 @@
+experiment: lsun_churches
+name: lsun_churches_flow_matching_preconditioner
+device: auto
+seed: 0
+data_dir: data/lsun_churches
+output_dir: outputs/lsun_churches/flow_matching_preconditioner
+data:
+  dataset_id: tglcourse/lsun_church_train
+  dataset_revision: null
+  resolution: 256
+  vae_id: stabilityai/sd-vae-ft-mse
+  vae_revision: null
+  latent_scale: 0.18215
+  workers: 4
+  pair_batch_size: 512
+  encoding_batch_size: 32
+training:
+  epochs: 150
+  batch_size: 32
+  width: 256
+  residual_blocks: 3
+  channel_multipliers: [1, 2, 2, 2]
+  attention_heads: 4
+  attention_resolutions: [16]
+  dropout: 0.1
+  optimizer: adamw
+  learning_rate: 0.00005
+  weight_decay: 0.01
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 1
+  save_every: 10
+preconditioner:
+  type: flow_matching
+  epochs: 50
+  batch_size: 32
+  width: 256
+  residual_blocks: 3
+  channel_multipliers: [1, 2, 2, 2]
+  attention_heads: 4
+  attention_resolutions: [16]
+  dropout: 0.1
+  optimizer: adamw
+  learning_rate: 0.00005
+  weight_decay: 0.01
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 1
+  save_every: 10
+  encode_solver: midpoint
+  encode_steps: 200
+sampling:
+  seed: 0
+  solver: archive_midpoint
+  steps: 200
+  preconditioner_solver: archive_midpoint
+  preconditioner_steps: 200
+  num_samples: 50000
+  batch_size: 64
+  grid_columns: 8
