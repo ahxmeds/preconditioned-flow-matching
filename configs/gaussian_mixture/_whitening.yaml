@@ -1,0 +1,33 @@
+experiment: gaussian_mixture
+device: cpu
+seed: 42
+data_dir: data/gaussian_mixture
+path: sine_cosine
+source_std: 4.0
+training:
+  steps: 2500
+  width: 128
+  batch_size: 256
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 50
+  save_every: 500
+  evaluate_every: 50
+  evaluate_samples: 3000
+  mmd_bandwidth: 2.0
+preconditioner:
+  type: whitening
+  min_stat_samples: 30000
+  epsilon: 0.000001
+sampling:
+  seed: 42
+  solver: endpoint_euler
+  steps: 120
+  num_samples: 3000
+  batch_size: 3000
+  plot: true

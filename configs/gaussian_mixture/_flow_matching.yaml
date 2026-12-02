@@ -1,0 +1,32 @@
+extends: _whitening.yaml
+seed: 0
+path: linear
+training:
+  steps: 2000
+  batch_size: 128
+  log_every: 10
+  evaluate_every: 10
+  evaluate_samples: 700
+  mmd_bandwidth: 2.5
+preconditioner:
+  type: flow_matching
+  steps: 2000
+  width: 128
+  batch_size: 128
+  optimizer: adam
+  learning_rate: 0.003
+  weight_decay: 0.0
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 100
+  save_every: 500
+  solver: euler
+  encode_steps: 60
+  decode_steps: 60
+sampling:
+  seed: 0
+  solver: euler
+  num_samples: 1000
+  batch_size: 1000

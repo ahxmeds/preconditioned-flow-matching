@@ -1,0 +1,10 @@
+extends: _flow_matching.yaml
+name: four_overlapping
+output_dir: outputs/gaussian_mixture/four_overlapping
+target:
+  ellipse:
+    center: [8.0, 8.0]
+    radii: [3.0, 2.0]
+  eigenvalues: [[1.8, 0.15], [1.95, 0.18], [2.10, 0.21], [2.25, 0.15]]
+  angles: [0.25, 0.35, 0.45, 0.55]
+  weights: [0.3, 0.2, 0.3, 0.2]

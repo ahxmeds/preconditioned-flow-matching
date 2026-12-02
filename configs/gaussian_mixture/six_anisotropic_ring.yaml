@@ -1,0 +1,10 @@
+extends: _flow_matching.yaml
+name: six_anisotropic_ring
+output_dir: outputs/gaussian_mixture/six_anisotropic_ring
+target:
+  ellipse:
+    center: [12.0, 12.0]
+    radii: [10.0, 3.2]
+  eigenvalues: [[2.6, 0.12], [2.95, 0.14], [3.30, 0.16], [3.65, 0.12], [4.0, 0.14], [4.35, 0.16]]
+  angles: [0.25, 0.35, 0.45, 0.55, 0.65, 0.75]
+  weights: [0.10, 0.22, 0.14, 0.20, 0.12, 0.22]

@@ -1,0 +1,8 @@
+extends: _flow_matching.yaml
+name: far_bimodal
+output_dir: outputs/gaussian_mixture/far_bimodal
+target:
+  means: [[-16.0, -16.0], [16.0, 16.0]]
+  eigenvalues: [[1.4, 0.5], [1.4, 0.5]]
+  angles: [0.4, 0.4]
+  weights: [0.5, 0.5]

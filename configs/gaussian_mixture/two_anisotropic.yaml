@@ -1,0 +1,8 @@
+extends: _whitening.yaml
+name: two_anisotropic
+output_dir: outputs/gaussian_mixture/two_anisotropic
+target:
+  means: [[8.0, 8.0], [18.0, 8.0]]
+  eigenvalues: [[2.0, 0.4], [8.0, 0.01]]
+  angles: [0.3, 0.8]
+  weights: [0.5, 0.5]

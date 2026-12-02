@@ -1,0 +1,8 @@
+extends: _whitening.yaml
+name: three_mixed_anisotropy
+output_dir: outputs/gaussian_mixture/three_mixed_anisotropy
+target:
+  means: [[7.5, 8.0], [16.2, 8.6], [11.5, 15.2]]
+  eigenvalues: [[2.4, 0.20], [3.8, 0.055], [1.9, 0.26]]
+  angles: [0.20, 0.95, 1.55]
+  weights: [0.32, 0.36, 0.32]

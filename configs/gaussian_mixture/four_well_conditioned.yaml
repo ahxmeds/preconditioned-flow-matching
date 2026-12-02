@@ -1,0 +1,10 @@
+extends: _whitening.yaml
+name: four_well_conditioned
+output_dir: outputs/gaussian_mixture/four_well_conditioned
+target:
+  ellipse:
+    center: [13.0, 13.0]
+    radii: [9.0, 5.0]
+  eigenvalues: [[2.0, 0.25], [2.2, 0.27], [2.4, 0.29], [2.6, 0.31]]
+  angles: [0.30, 0.42, 0.54, 0.66]
+  weights: [0.25, 0.25, 0.25, 0.25]

@@ -1,0 +1,10 @@
+extends: _flow_matching.yaml
+name: far_trimodal
+output_dir: outputs/gaussian_mixture/far_trimodal
+target:
+  ellipse:
+    center: [0.0, 0.0]
+    radii: [16.0, 16.0]
+  eigenvalues: [[1.2, 0.5], [1.3, 0.55], [1.4, 0.6]]
+  angles: [0.25, 0.35, 0.45]
+  weights: [1, 1, 1]

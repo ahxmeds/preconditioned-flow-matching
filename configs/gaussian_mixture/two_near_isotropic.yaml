@@ -1,0 +1,8 @@
+extends: _whitening.yaml
+name: two_near_isotropic
+output_dir: outputs/gaussian_mixture/two_near_isotropic
+target:
+  means: [[8.0, 8.0], [16.0, 8.0]]
+  eigenvalues: [[2.0, 1.0], [2.0, 1.0]]
+  angles: [0.0, 0.3]
+  weights: [0.5, 0.5]

@@ -1,0 +1,49 @@
+experiment: gaussian
+name: elongated_gaussian
+device: cpu
+seed: 0
+data_dir: data/gaussian
+output_dir: outputs/gaussian/elongated
+path: sine_cosine
+source_std: 1.0
+target:
+  means: [[30.0, 30.0]]
+  eigenvalues: [[100.0, 1.0]]
+  angles: [2.356194490192345]
+  weights: [1.0]
+training:
+  steps: 4000
+  width: 128
+  batch_size: 256
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 10
+  save_every: 500
+  evaluate_every: 10
+  evaluate_samples: 500
+  mmd_bandwidth: 2.0
+preconditioner:
+  type: affine_moments
+  steps: 3000
+  batch_size: 256
+  optimizer: adam
+  learning_rate: 0.01
+  weight_decay: 0.0
+  schedule: constant
+  precision: float32
+  gradient_clip: 0.0
+  ema_decay: 0.0
+  log_every: 100
+  save_every: 500
+sampling:
+  seed: 0
+  solver: endpoint_euler
+  steps: 100
+  num_samples: 2000
+  batch_size: 2000
+  plot: true

@@ -1,0 +1,10 @@
+extends: _flow_matching.yaml
+name: four_collinear
+output_dir: outputs/gaussian_mixture/four_collinear
+target:
+  line:
+    angle: 0.5
+    spacing: 7.0
+  eigenvalues: [[6.0, 0.08], [6.0, 0.08], [6.0, 0.08], [6.0, 0.08]]
+  angles: [0.5, 0.5, 0.5, 0.5]
+  weights: [0.25, 0.25, 0.25, 0.25]
