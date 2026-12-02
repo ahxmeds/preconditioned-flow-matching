@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: Preconditioned Flow Matching
+type: software
+license: Apache-2.0
+repository-code: https://github.com/ahxmeds/preconditioned-flow-matching
+url: https://ahxmeds.github.io/preconditioned-flow-matching/
+authors:
+  - given-names: Shadab
+    family-names: Ahamed
+  - given-names: Eshed
+    family-names: Gal
+  - given-names: Md Shahriar Rahim
+    family-names: Siddiqui
+  - given-names: Simon
+    family-names: Ghyselincks
+  - given-names: Moshe
+    family-names: Eliasof
+  - given-names: Eldad
+    family-names: Haber
+preferred-citation:
+  type: article
+  title: Preconditioned Flow Matching
+  authors:
+    - given-names: Shadab
+      family-names: Ahamed
+    - given-names: Eshed
+      family-names: Gal
+    - given-names: Md Shahriar Rahim
+      family-names: Siddiqui
+    - given-names: Simon
+      family-names: Ghyselincks
+    - given-names: Moshe
+      family-names: Eliasof
+    - given-names: Eldad
+      family-names: Haber
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2603.02337
+  url: https://arxiv.org/abs/2603.02337
