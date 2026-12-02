@@ -1,8 +1,6 @@
 # Preconditioned Flow Matching
 
-> **Preconditioned Flow Matching** · NeurIPS 2026 (Main Track)
-
-Shadab Ahamed, Eshed Gal, Md Shahriar Rahim Siddiqui, Simon Ghyselincks, Moshe Eliasof, and Eldad Haber
+> **Preconditioned Flow Matching** · NeurIPS 2026 (Main Track) · Shadab Ahamed, Eshed Gal, Md Shahriar Rahim Siddiqui, Simon Ghyselincks, Moshe Eliasof, and Eldad Haber
 
 [NeurIPS paper](https://neurips.cc/virtual/2026/loc/sydney/poster/153969) · [Project page](https://ahxmeds.github.io/preconditioned-flow-matching/)
 
