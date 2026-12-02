@@ -30,7 +30,9 @@ The synthetic recipes run on CPU. For image training, install the matching
 PyTorch and Torchvision builds for your CUDA environment before installing this
 package. [PyTorch installation commands](https://pytorch.org/get-started/previous-versions/)
 
-## Gaussian mixture quick start
+## Experiments
+
+### Gaussian mixture quick start
 
 ```bash
 recipe=configs/gaussian_mixture/three_mixed_anisotropy.yaml
@@ -47,7 +49,7 @@ on the same distribution, use `--set preconditioner.type=none` and a separate
 `--output-dir`. Use the same override when sampling from that run. Select
 `configs/gaussian/elongated.yaml` for the single Gaussian.
 
-## MNIST
+### MNIST
 
 Choose `configs/mnist/no_preconditioner.yaml`, `configs/mnist/nf_preconditioner.yaml`
 (Normalizing Flow), or `configs/mnist/fm_preconditioner.yaml` (Flow Matching).
@@ -72,7 +74,7 @@ The latent flows use the combined splits. MNIST training also accepts
 Batch sizes in the recipes are per process. The Flow Matching preconditioner
 recipe retains the epoch 1620 snapshot from the two-stage training schedule.
 
-## LSUN Churches and Oxford Flowers-102
+### LSUN Churches and Oxford Flowers-102
 
 Choose `configs/lsun_churches/flow_matching_preconditioner.yaml` or
 `configs/oxford_flowers/flow_matching_preconditioner.yaml`. Each also has a
