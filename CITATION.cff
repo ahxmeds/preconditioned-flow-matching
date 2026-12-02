@@ -19,7 +19,7 @@ authors:
   - given-names: Eldad
     family-names: Haber
 preferred-citation:
-  type: article
+  type: conference-paper
   title: Preconditioned Flow Matching
   authors:
     - given-names: Shadab
@@ -34,7 +34,6 @@ preferred-citation:
       family-names: Eliasof
     - given-names: Eldad
       family-names: Haber
-  journal: arXiv
+  collection-title: The Fortieth Annual Conference on Neural Information Processing Systems
   year: 2026
-  doi: 10.48550/arXiv.2603.02337
-  url: https://arxiv.org/abs/2603.02337
+  url: https://neurips.cc/virtual/2026/loc/sydney/poster/153969

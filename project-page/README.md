@@ -1,8 +1,10 @@
 # Project page
 
-Static site for **Preconditioned Flow Matching** (NeurIPS 2026), plus the code that
-renders its concept video. It lives in the same repository as the released
-implementation and has no build step: plain HTML, CSS and one small JS file.
+> **Preconditioned Flow Matching** · NeurIPS 2026 (Main Track)
+
+The project site and the code that renders its concept video live alongside the
+released implementation. The site uses plain HTML, CSS, and a small JavaScript
+file. [NeurIPS paper](https://neurips.cc/virtual/2026/loc/sydney/poster/153969)
 
 ```
 project-page/

@@ -1,10 +1,10 @@
 # Preconditioned Flow Matching
 
-**Official implementation · NeurIPS 2026 · Sydney, Australia**
+> **Preconditioned Flow Matching** · NeurIPS 2026 (Main Track)
 
 Shadab Ahamed, Eshed Gal, Md Shahriar Rahim Siddiqui, Simon Ghyselincks, Moshe Eliasof, and Eldad Haber
 
-[Paper](https://arxiv.org/abs/2603.02337) · [Project page](https://ahxmeds.github.io/preconditioned-flow-matching/)
+[NeurIPS paper](https://neurips.cc/virtual/2026/loc/sydney/poster/153969) · [Project page](https://ahxmeds.github.io/preconditioned-flow-matching/)
 
 Preconditioned Flow Matching learns a transport in a more isotropic target space.
 It first maps the target distribution through a reversible preconditioner, fits
@@ -12,7 +12,9 @@ a flow in the transformed space, and applies the inverse map to generated sample
 This code-only release contains training and inference for selected experiments.
 Use the training commands below to generate model checkpoints.
 
-<img src="project-page/assets/figures/fig1_concept.png" width="640" alt="Diagram of the probability paths before and after preconditioning">
+<p align="center">
+  <img src="project-page/assets/figures/fig1_concept.png" width="420" alt="Diagram of the probability paths before and after preconditioning">
+</p>
 
 ## Installation
 
@@ -49,51 +51,56 @@ on the same distribution, use `--set preconditioner.type=none` and a separate
 `--output-dir`. Use the same override when sampling from that run. Select
 `configs/gaussian/elongated.yaml` for the single Gaussian.
 
-### MNIST
+### Image datasets
 
-Choose `configs/mnist/no_preconditioner.yaml`, `configs/mnist/nf_preconditioner.yaml`
-(Normalizing Flow), or `configs/mnist/fm_preconditioner.yaml` (Flow Matching).
-The learned 64-dimensional VAE can be shared across all three recipes.
+- **MNIST.** Choose `configs/mnist/no_preconditioner.yaml`,
+  `configs/mnist/nf_preconditioner.yaml` (Normalizing Flow), or
+  `configs/mnist/fm_preconditioner.yaml` (Flow Matching). Train the
+  64-dimensional VAE once and share it across all three recipes.
+
+  ```bash
+  recipe=configs/mnist/no_preconditioner.yaml
+  shared=outputs/mnist/shared
+
+  preconditioned-flow-matching prepare --config "$recipe"
+  preconditioned-flow-matching train --config "$recipe" --stage vae --output-dir "$shared"
+  preconditioned-flow-matching train --config "$recipe" --vae-checkpoint "$shared/vae/best.pt"
+  preconditioned-flow-matching sample --config "$recipe" \
+    --checkpoint outputs/mnist/no_preconditioner/flow/last.pt \
+    --vae-checkpoint "$shared/vae/best.pt" --num-samples 100
+  ```
+
+  Preparation downloads both MNIST splits. The VAE uses the training split
+  and Torchvision VGG16 `IMAGENET1K_V1` feature weights, downloaded on first use.
+  The latent flows use the combined splits. MNIST training also accepts
+  `torchrun --standalone --nproc-per-node=3 -m preconditioned_flow_matching train …`.
+  Batch sizes are per process. The Flow Matching preconditioner recipe saves
+  the epoch 1620 snapshot.
+- **LSUN Churches.** Recipes are in `configs/lsun_churches/`. Preparation caches
+  the training split under the selected data directory. [LSUN dataset source](https://huggingface.co/datasets/tglcourse/lsun_church_train)
+- **Oxford Flowers-102.** Recipes are in `configs/oxford_flowers/`. Preparation
+  downloads all three splits using Torchvision. [Oxford Flowers-102 dataset](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/)
+
+For LSUN Churches or Oxford Flowers-102, set `dataset` to `lsun_churches` or
+`oxford_flowers`. Choose `flow_matching_preconditioner` or `no_preconditioner`
+for `variant`.
 
 ```bash
-recipe=configs/mnist/no_preconditioner.yaml
-shared=outputs/mnist/shared
+dataset=lsun_churches
+variant=flow_matching_preconditioner
+recipe="configs/$dataset/$variant.yaml"
+run="outputs/$dataset/$variant"
 
-preconditioned-flow-matching prepare --config "$recipe"
-preconditioned-flow-matching train --config "$recipe" --stage vae --output-dir "$shared"
-preconditioned-flow-matching train --config "$recipe" --vae-checkpoint "$shared/vae/best.pt"
-preconditioned-flow-matching sample --config "$recipe" \
-  --checkpoint outputs/mnist/no_preconditioner/flow/last.pt \
-  --vae-checkpoint "$shared/vae/best.pt" --num-samples 100
-```
-
-Preparation downloads both MNIST splits. The VAE trains on the training split
-using the Torchvision VGG16 `IMAGENET1K_V1` feature weights, downloaded on first use.
-The latent flows use the combined splits. MNIST training also accepts
-`torchrun --standalone --nproc-per-node=3 -m preconditioned_flow_matching train …`.
-Batch sizes in the recipes are per process. The Flow Matching preconditioner
-recipe retains the epoch 1620 snapshot from the two-stage training schedule.
-
-### LSUN Churches and Oxford Flowers-102
-
-Choose `configs/lsun_churches/flow_matching_preconditioner.yaml` or
-`configs/oxford_flowers/flow_matching_preconditioner.yaml`. Each also has a
-`no_preconditioner.yaml` recipe.
-
-```bash
-recipe=configs/lsun_churches/flow_matching_preconditioner.yaml
 preconditioned-flow-matching prepare --config "$recipe"
 preconditioned-flow-matching train --config "$recipe"
 preconditioned-flow-matching sample --config "$recipe" \
-  --checkpoint outputs/lsun_churches/flow_matching_preconditioner/flow/last.pt \
-  --num-samples 64
+  --checkpoint "$run/flow/last.pt" --num-samples 64
 ```
 
-Preparation caches the LSUN training split under the selected data directory
-or downloads all three Flowers-102 splits using Torchvision. Images are resized
-and center-cropped to 256×256, normalized to [−1, 1], and encoded into 4×32×32
-latents. The frozen Stable Diffusion VAE is fetched on first use. The
-preconditioned runs cache matched latent pairs locally. [LSUN dataset source](https://huggingface.co/datasets/tglcourse/lsun_church_train) · [Oxford Flowers-102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/) · [VAE weights](https://huggingface.co/stabilityai/sd-vae-ft-mse)
+Both datasets use images resized and center-cropped to 256×256, normalized
+to [−1, 1], and encoded into 4×32×32 latents. The frozen Stable Diffusion VAE
+is fetched on first use. The preconditioned runs cache matched latent pairs
+locally. [VAE weights](https://huggingface.co/stabilityai/sd-vae-ft-mse)
 
 The 256×256 recipes use the paper's model sizes and training budgets with
 the archive's data preprocessing, latent pairing, and integration scheme.
@@ -113,15 +120,13 @@ change recipe fields, for example `--set training.batch_size=16`.
 ## Citation
 
 ```bibtex
-@misc{ahamed2026preconditionedflowmatching,
-  title         = {Preconditioned Flow Matching},
-  author        = {Ahamed, Shadab and Gal, Eshed and Siddiqui, Md Shahriar Rahim
-                   and Ghyselincks, Simon and Eliasof, Moshe and Haber, Eldad},
-  year          = {2026},
-  eprint        = {2603.02337},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  doi           = {10.48550/arXiv.2603.02337}
+@inproceedings{ahamed2026preconditionedflowmatching,
+  title     = {Preconditioned Flow Matching},
+  author    = {Ahamed, Shadab and Gal, Eshed and Siddiqui, Md Shahriar Rahim
+               and Ghyselincks, Simon and Eliasof, Moshe and Haber, Eldad},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://neurips.cc/virtual/2026/loc/sydney/poster/153969}
 }
 ```
 
